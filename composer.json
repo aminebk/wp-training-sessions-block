@@ -1,0 +1,25 @@
+{
+	"name": "amine-bk/wp-training-sessions-block",
+	"description": "Demo Gutenberg block: upcoming training sessions.",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.4",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"phpstan/extension-installer": "^1.4",
+		"wp-phpunit/wp-phpunit": "^7.2",
+		"yoast/phpunit-polyfills": "^4",
+		"johnpbloch/wordpress-core": "^7.2"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
+		}
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"analyse": "phpstan analyse --memory-limit=1G",
+		"test": "phpunit"
+	}
+}

@@ -1,0 +1,385 @@
+# Copyright (C) 2026 Amine Boukdeir
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-24T20:24:41+00:00\n"
+"Project-Id-Version: Training Sessions 1.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/aminebk/wp-training-sessions-block/issues\n"
+"X-Domain: training-sessions\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: training-sessions.php:3
+msgid "Training Sessions"
+msgstr ""
+
+#. Description of the plugin
+#: training-sessions.php:4
+msgid "Manages training sessions and displays the upcoming ones, with online registration, in a Gutenberg block."
+msgstr ""
+
+#. Author of the plugin
+#: training-sessions.php:8
+msgid "Amine Boukdeir"
+msgstr ""
+
+#. Author URI of the plugin
+#: training-sessions.php:9
+msgid "https://aminebk.com"
+msgstr ""
+
+#: inc/meta-box.php:21
+msgid "Session details"
+msgstr ""
+
+#: inc/meta-box.php:39
+msgid "Start date"
+msgstr ""
+
+#: inc/meta-box.php:40
+msgid "End date"
+msgstr ""
+
+#: inc/meta-box.php:41
+msgid "Duration"
+msgstr ""
+
+#: inc/meta-box.php:42
+msgid "Number of seats"
+msgstr ""
+
+#: inc/meta-box.php:43
+msgid "External registration link"
+msgstr ""
+
+#: inc/meta-box.php:46
+msgid "A session without a start date is not displayed."
+msgstr ""
+
+#: inc/meta-box.php:47
+msgid "Leave empty for a one-day session. A date before the start date is ignored."
+msgstr ""
+
+#: inc/meta-box.php:48
+msgid "Leave empty for unlimited seats."
+msgstr ""
+
+#: inc/meta-box.php:49
+msgid "Leave empty to use the form of the block."
+msgstr ""
+
+#: inc/meta-box.php:75
+#: src/session-list/edit.js:45
+msgid "Format"
+msgstr ""
+
+#: inc/post-type.php:22
+msgid "Sessions"
+msgstr ""
+
+#: inc/post-type.php:23
+#: inc/registrations.php:140
+#: inc/registrations.php:221
+msgid "Session"
+msgstr ""
+
+#: inc/post-type.php:24
+#: inc/post-type.php:25
+msgid "Add a session"
+msgstr ""
+
+#: inc/post-type.php:26
+msgid "New session"
+msgstr ""
+
+#: inc/post-type.php:27
+msgid "Edit the session"
+msgstr ""
+
+#: inc/post-type.php:28
+msgid "Search sessions"
+msgstr ""
+
+#: inc/post-type.php:29
+msgid "No session found."
+msgstr ""
+
+#: inc/post-type.php:30
+msgid "No session found in Trash."
+msgstr ""
+
+#: inc/post-type.php:53
+msgid "Session dates"
+msgstr ""
+
+#: inc/post-type.php:54
+#: inc/registrations.php:22
+msgid "Registrations"
+msgstr ""
+
+#: inc/post-type.php:69
+msgid "No date"
+msgstr ""
+
+#: inc/post-type.php:91
+#: src/session-list/edit.js:53
+msgid "On site"
+msgstr ""
+
+#: inc/post-type.php:92
+#: src/session-list/edit.js:57
+msgid "Remote"
+msgstr ""
+
+#: inc/registration-form.php:22
+msgid "First name"
+msgstr ""
+
+#: inc/registration-form.php:23
+msgid "Last name"
+msgstr ""
+
+#: inc/registration-form.php:24
+#: inc/registrations.php:141
+#: inc/registrations.php:223
+msgid "Email"
+msgstr ""
+
+#: inc/registration-form.php:25
+msgid "Phone (optional)"
+msgstr ""
+
+#: inc/registration-form.php:31
+#: inc/registrations.php:23
+#: inc/registrations.php:24
+msgid "Registration"
+msgstr ""
+
+#: inc/registration-form.php:35
+msgid "Close"
+msgstr ""
+
+#: inc/registration-form.php:44
+#: inc/registration-form.php:200
+msgid "The registration could not be sent. Please try again."
+msgstr ""
+
+#: inc/registration-form.php:63
+msgid "Message (optional)"
+msgstr ""
+
+#: inc/registration-form.php:69
+msgid "Website"
+msgstr ""
+
+#: inc/registration-form.php:76
+msgid "I agree that my details are used to manage my registration."
+msgstr ""
+
+#: inc/registration-form.php:83
+msgid "Confirm my registration"
+msgstr ""
+
+#: inc/registration-form.php:131
+msgid "Thank you, your registration is confirmed. You will receive an email shortly."
+msgstr ""
+
+#: inc/registration-form.php:139
+msgid "Please fill in your name, a valid email address and the consent box."
+msgstr ""
+
+#: inc/registration-form.php:171
+msgid "Too many registrations were sent. Please try again in an hour."
+msgstr ""
+
+#: inc/registration-form.php:177
+msgid "Registration is closed for this session."
+msgstr ""
+
+#: inc/registration-form.php:181
+msgid "This email address is already registered for this session."
+msgstr ""
+
+#. translators: 1: field label, 2: field value.
+#: inc/registration-form.php:243
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: session title and dates.
+#: inc/registration-form.php:249
+#, php-format
+msgid "Registration confirmed: %s"
+msgstr ""
+
+#. translators: 1: session title and dates, 2: site name.
+#: inc/registration-form.php:252
+#, php-format
+msgid ""
+"Hello,\n"
+"\n"
+"Your registration for this session is confirmed:\n"
+"%1$s\n"
+"\n"
+"See you soon,\n"
+"%2$s"
+msgstr ""
+
+#. translators: %s: session title and dates.
+#: inc/registration-form.php:258
+#, php-format
+msgid "New registration: %s"
+msgstr ""
+
+#: inc/registrations.php:25
+msgid "Search registrations"
+msgstr ""
+
+#: inc/registrations.php:26
+msgid "No registration found."
+msgstr ""
+
+#: inc/registrations.php:27
+msgid "No registration found in Trash."
+msgstr ""
+
+#: inc/registrations.php:139
+msgid "Participant"
+msgstr ""
+
+#: inc/registrations.php:142
+#: inc/registrations.php:224
+msgid "Phone"
+msgstr ""
+
+#: inc/registrations.php:143
+msgid "Date"
+msgstr ""
+
+#: inc/registrations.php:187
+msgid "Registration details"
+msgstr ""
+
+#: inc/registrations.php:222
+msgid "Name"
+msgstr ""
+
+#: inc/registrations.php:225
+msgid "Message"
+msgstr ""
+
+#: inc/registrations.php:239
+#: inc/registrations.php:266
+msgid "Session registrations"
+msgstr ""
+
+#: inc/sessions.php:24
+msgid "(no title)"
+msgstr ""
+
+#. translators: 1: start date, 2: end date.
+#: inc/sessions.php:96
+#, php-format
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: inc/sessions.php:106
+msgid "(deleted session)"
+msgstr ""
+
+#. translators: %s: number of seats left.
+#: inc/sessions.php:148
+#, php-format
+msgid "%s seat left"
+msgid_plural "%s seats left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/sessions.php:148
+#: src/session-list/render.php:89
+msgid "Fully booked"
+msgstr ""
+
+#: src/session-list/render.php:28
+msgid "No session is planned at the moment."
+msgstr ""
+
+#: src/session-list/render.php:85
+#: src/session-list/render.php:87
+msgid "Register"
+msgstr ""
+
+#: src/session-list/render.php:89
+msgid "In progress"
+msgstr ""
+
+#: src/session-list/edit.js:43
+msgid "Settings"
+msgstr ""
+
+#: src/session-list/edit.js:49
+msgid "All"
+msgstr ""
+
+#: src/session-list/edit.js:66
+msgid "Number of sessions"
+msgstr ""
+
+#: src/session-list/edit.js:78
+msgid "Show the duration"
+msgstr ""
+
+#: src/session-list/edit.js:85
+msgid "Allow online registration"
+msgstr ""
+
+#: src/session-list/edit.js:89
+msgid "Shows the seats left and a button that opens the form."
+msgstr ""
+
+#: src/session-list/edit.js:99
+msgid "Message when there is no session"
+msgstr ""
+
+#: src/session-list/edit.js:103
+msgid "Displayed only when no session matches the settings."
+msgstr ""
+
+#: src/session-list/variations.js:6
+msgid "Sessions as a list"
+msgstr ""
+
+#: src/session-list/variations.js:15
+msgid "Sessions as cards"
+msgstr ""
+
+#: src/session-list/block.json
+msgctxt "block title"
+msgid "Upcoming sessions"
+msgstr ""
+
+#: src/session-list/block.json
+msgctxt "block description"
+msgid "Displays the upcoming training sessions, with online registration."
+msgstr ""
+
+#: src/session-list/block.json
+msgctxt "block keyword"
+msgid "training"
+msgstr ""
+
+#: src/session-list/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr ""
+
+#: src/session-list/block.json
+msgctxt "block keyword"
+msgid "event"
+msgstr ""

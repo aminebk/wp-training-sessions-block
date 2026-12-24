@@ -1,0 +1,9 @@
+parameters:
+	level: 6
+	phpVersion:
+		min: 80100
+		max: 80500
+	paths:
+		- plugin
+	excludePaths:
+		- plugin/build (?)

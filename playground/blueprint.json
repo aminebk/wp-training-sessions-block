@@ -1,0 +1,61 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Training Sessions",
+		"author": "Amine Boukdeir",
+		"description": "Demo of the upcoming sessions block."
+	},
+	"landingPage": "/demo/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteLanguage",
+			"language": "fr_FR"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/aminebk/wp-training-sessions-block",
+				"ref": "main",
+				"refType": "branch",
+				"path": "plugin"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "training-sessions"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/aminebk/wp-training-sessions-block",
+				"ref": "main",
+				"refType": "branch",
+				"path": "theme"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "training-sessions-demo"
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Démo du bloc",
+				"permalink_structure": "/%postname%/",
+				"date_format": "j F Y",
+				"timezone_string": "Europe/Paris"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\n/**\n * Fictional content for the online demo.\n *\n * @package TrainingSessions\n */\n\nrequire_once '/wordpress/wp-load.php';\n\n$training_sessions_samples = array(\n\tarray( 'Accessibilité web : les bases', 10, 11, 'onsite', '2 jours' ),\n\tarray( 'Créer ses contenus avec Gutenberg', 24, 24, 'remote', '1 journée' ),\n\tarray( 'Performance d’un site WordPress', 45, 47, 'onsite', '3 jours' ),\n);\n\nforeach ( $training_sessions_samples as list( $training_sessions_title, $training_sessions_start, $training_sessions_end, $training_sessions_format, $training_sessions_duration ) ) {\n\twp_insert_post(\n\t\tarray(\n\t\t\t'post_type'   => 'training_session',\n\t\t\t'post_status' => 'publish',\n\t\t\t'post_title'  => $training_sessions_title,\n\t\t\t'meta_input'  => array(\n\t\t\t\t'session_start_date' => wp_date( 'Y-m-d', strtotime( \"+$training_sessions_start days\" ) ),\n\t\t\t\t'session_end_date'   => wp_date( 'Y-m-d', strtotime( \"+$training_sessions_end days\" ) ),\n\t\t\t\t'session_format'     => $training_sessions_format,\n\t\t\t\t'session_duration'   => $training_sessions_duration,\n\t\t\t\t'session_capacity'   => 12,\n\t\t\t),\n\t\t)\n\t);\n}\n\nwp_insert_post(\n\tarray(\n\t\t'post_type'    => 'page',\n\t\t'post_status'  => 'publish',\n\t\t'post_name'    => 'demo',\n\t\t'post_title'   => 'Prochaines sessions',\n\t\t'post_content' => '<!-- wp:heading --><h2 class=\"wp-block-heading\">Variante « Liste »</h2><!-- /wp:heading -->'\n\t\t\t. '<!-- wp:amine-bk/session-list {\"align\":\"wide\"} /-->'\n\t\t\t. '<!-- wp:heading --><h2 class=\"wp-block-heading\">Variante « Cartes »</h2><!-- /wp:heading -->'\n\t\t\t. '<!-- wp:amine-bk/session-list {\"layout\":\"cards\",\"align\":\"wide\"} /-->',\n\t)\n);\n"
+		}
+	]
+}

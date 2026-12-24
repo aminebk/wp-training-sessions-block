@@ -1,0 +1,396 @@
+// Colors and radius come from theme.json. Fallbacks work with any theme.
+.wp-block-amine-bk-session-list {
+	--session-accent: var(--wp--preset--color--accent, var(--wp--preset--color--accent-1, #2f4bdb));
+	--session-on-accent: #fff;
+	--session-surface: color-mix(in srgb, currentcolor 3%, transparent);
+	--session-line: color-mix(in srgb, currentcolor 16%, transparent);
+	--session-radius: var(--wp--custom--radius--card, 1rem);
+	--session-duration: var(--wp--custom--motion--duration, 250ms);
+
+	// The layout follows the width of the block, not of the screen.
+	container-type: inline-size;
+
+	// Black or white text, whichever is readable on the accent of the theme.
+	@supports (color: contrast-color(red)) {
+		--session-on-accent: contrast-color(var(--session-accent));
+	}
+}
+
+.session-list {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__item {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 1rem 1.25rem;
+		margin: 0;
+		padding: 1.25rem;
+		border: 1px solid var(--session-line);
+		border-radius: var(--session-radius);
+		background-color: var(--session-surface);
+		overflow-wrap: anywhere;
+		transition: border-color var(--session-duration) ease, box-shadow var(--session-duration) ease;
+
+		&:hover {
+			border-color: var(--session-accent);
+			box-shadow: 0 0.75rem 2rem -1rem color-mix(in srgb, currentcolor 45%, transparent);
+		}
+	}
+
+	&__date {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		align-self: start;
+		width: 4.5rem;
+		min-height: 4.5rem;
+		border-radius: calc(var(--session-radius) * 0.75);
+		background-color: var(--session-accent);
+		color: var(--session-on-accent);
+		line-height: 1.1;
+	}
+
+	&__day {
+		font-size: 1.875rem;
+		font-weight: 700;
+	}
+
+	&__month {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	&__content {
+		display: grid;
+		gap: 0.375rem;
+	}
+
+	&__title,
+	&__dates,
+	&__details {
+		margin: 0;
+	}
+
+	&__title {
+		font-size: 1.25rem;
+		line-height: 1.3;
+	}
+
+	&__dates {
+		font-size: 0.9375rem;
+	}
+
+	&__details {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+	}
+
+	&__tag,
+	&__closed {
+		padding: 0.125rem 0.625rem;
+		border: 1px solid var(--session-line);
+		border-radius: 99rem;
+		font-size: 0.8125rem;
+	}
+
+	&__registration {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.25rem;
+		grid-column: 1 / -1;
+		padding-top: 1rem;
+		border-top: 1px solid var(--session-line);
+	}
+
+	&__seats {
+		display: grid;
+		gap: 0.375rem;
+		font-size: 0.875rem;
+
+		progress {
+			appearance: none;
+			width: 7rem;
+			height: 0.375rem;
+			border: 0;
+			border-radius: 99rem;
+			background-color: var(--session-line);
+			overflow: hidden;
+
+			&::-webkit-progress-bar {
+				background-color: transparent;
+			}
+
+			&::-webkit-progress-value {
+				background-color: var(--session-accent);
+			}
+
+			&::-moz-progress-bar {
+				background-color: var(--session-accent);
+			}
+		}
+	}
+
+	&__closed {
+		padding: 0.5rem 1rem;
+		font-size: 0.9375rem;
+	}
+
+	&__empty {
+		margin: 0;
+		padding: 1.5rem;
+		border: 1px dashed var(--session-line);
+		border-radius: var(--session-radius);
+		text-align: center;
+	}
+}
+
+.session-button {
+	display: inline-block;
+	padding: 0.75rem 1.5rem;
+	border: 0;
+	border-radius: 99rem;
+	background-color: var(--session-accent);
+	color: var(--session-on-accent);
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	cursor: pointer;
+	transition: filter var(--session-duration) ease;
+
+	&:hover {
+		filter: brightness(0.88);
+	}
+
+	&[aria-disabled="true"] {
+		opacity: 0.6;
+		cursor: progress;
+	}
+}
+
+.session-form {
+	width: min(100% - 2rem, 36rem);
+	max-height: calc(100dvh - 2rem);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	border-radius: var(--session-radius);
+	background-color: var(--wp--preset--color--base, Canvas);
+	color: var(--wp--preset--color--contrast, CanvasText);
+	box-shadow: 0 2rem 4rem rgb(0 0 0 / 30%);
+	overflow: auto;
+
+	&::backdrop {
+		background-color: rgb(0 0 0 / 55%);
+	}
+
+	&__header {
+		display: flex;
+		align-items: start;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.5rem;
+		background-color: var(--session-accent);
+		color: var(--session-on-accent);
+	}
+
+	&__label,
+	&__title,
+	&__dates {
+		margin: 0;
+		color: inherit;
+	}
+
+	&__label,
+	&__dates {
+		font-size: 0.9375rem;
+	}
+
+	&__title {
+		margin-block: 0.25rem;
+		font-size: 1.5rem;
+		line-height: 1.25;
+		overflow-wrap: anywhere;
+	}
+
+	&__close {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin: -0.5rem -0.5rem 0 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background-color: transparent;
+		color: inherit;
+		cursor: pointer;
+
+		&:hover {
+			background-color: color-mix(in srgb, currentcolor 18%, transparent);
+		}
+
+		&:focus-visible {
+			outline: 3px solid currentcolor;
+			outline-offset: -3px;
+		}
+	}
+
+	&__fields:not([hidden]) {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 1rem;
+		padding: 1.5rem;
+
+		> * {
+			margin: 0;
+		}
+
+		> .is-wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&__field {
+		display: grid;
+		gap: 0.375rem;
+		font-size: 0.9375rem;
+
+		label {
+			font-weight: 600;
+		}
+
+		input,
+		textarea {
+			box-sizing: border-box;
+			width: 100%;
+			padding: 0.75rem;
+			border: 1px solid color-mix(in srgb, currentcolor 55%, transparent);
+			border-radius: 0.5rem;
+			background-color: transparent;
+			color: inherit;
+			font: inherit;
+			font-size: 1rem;
+		}
+
+		textarea {
+			resize: vertical;
+		}
+	}
+
+	&__consent {
+		display: flex;
+		gap: 0.625rem;
+		font-size: 0.875rem;
+
+		input {
+			flex: none;
+			width: 1.25rem;
+			height: 1.25rem;
+			margin: 0;
+			accent-color: var(--session-accent);
+		}
+	}
+
+	&__trap {
+		position: absolute;
+		left: -100vw;
+	}
+
+	&__error {
+		padding: 0.75rem 1rem;
+		border-radius: 0.5rem;
+		background-color: #b3261e;
+		color: #fff;
+		font-size: 0.9375rem;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__success:not([hidden]) {
+		display: grid;
+		justify-items: center;
+		gap: 1rem;
+		padding: 3rem 1.5rem;
+		outline: none;
+		text-align: center;
+
+		svg {
+			padding: 1rem;
+			border-radius: 50%;
+			background-color: var(--session-accent);
+			color: var(--session-on-accent);
+		}
+
+		p {
+			max-width: 26rem;
+			margin: 0;
+			font-size: 1.125rem;
+		}
+	}
+}
+
+.session-button,
+.session-form__field input,
+.session-form__field textarea,
+.session-form__consent input {
+
+	&:focus-visible {
+		outline: 3px solid currentcolor;
+		outline-offset: 2px;
+	}
+}
+
+// List: the registration sits at the end of the row.
+@container (min-width: 44rem) {
+
+	.is-layout-list .session-list__item {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: 1.5rem;
+	}
+
+	.is-layout-list .session-list__registration {
+		grid-column: auto;
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.is-layout-list .session-list__date {
+		align-self: center;
+	}
+}
+
+// Cards: equal heights, with the registration at the bottom.
+.is-layout-cards {
+
+	.session-list {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	}
+
+	.session-list__item {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto 1fr auto;
+		align-items: start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.session-list__item,
+	.session-button {
+		transition: none;
+	}
+}
